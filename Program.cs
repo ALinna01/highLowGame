@@ -10,10 +10,8 @@ namespace highLowGame
             //while loop where program will run and restart. (so that the game / program doesn't fully shutdown each time game ends :D)
             bool isRunning = true;
 
-            while (isRunning)
-            {
-                Console.Clear();
 
+            
                 Console.WriteLine("Hello gambler!!! Welcome to the High-Low-Gambling-Game"); 
                 Console.ReadLine();
                 Console.WriteLine("I will generate a number (1-100), after this you the Gambler will guess whether the next number will be higher or lower...");
@@ -23,9 +21,19 @@ namespace highLowGame
                 Console.ReadLine();
 
 
+
+
+            while (isRunning)
+            {
+                Console.Clear();
+
+                Console.WriteLine("Round: 1");
+
+                int score = 1;
                 bool willContinue = true;
                 while (willContinue)
                 {
+
                  //generating a random number (two instances)
                 Random randomGenerator = new Random();
                 int secretNumber1 = randomGenerator.Next(1, 101);
@@ -48,27 +56,40 @@ namespace highLowGame
                 }
 
                 if(secretNumber1 < secretNumber2 && userNum == 1)
+                {
                 willContinue = true;
-                
+                score++;
+                Console.WriteLine($"Round: {score}");
+                }
                 else if(secretNumber1 > secretNumber2 && userNum == 1)
                     {
                         willContinue = false;
                         Console.WriteLine("WRONG!!! YOU LOSE");
+                        Console.WriteLine($"your Score: {score}");
                     }
                   
                 else if(secretNumber1 > secretNumber2 && userNum == 0)
+                {
                 willContinue = true;
-
+                score++;
+                Console.WriteLine($"Round: {score}");
+                }
                 else if(secretNumber1 < secretNumber2 && userNum == 0)
                     {
                         willContinue = false;
                         Console.WriteLine("WRONG!!! YOU LOSE");
+                        Console.WriteLine($"your Score: {score}");
                     }
                 else
                     {
                         willContinue = true;
                         Console.WriteLine("It's a tie, game will continue");
+                        score++;
+                        Console.WriteLine($"Round: {score}");
+
+
                     }
+
                 
                 }
 
