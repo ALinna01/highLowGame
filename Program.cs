@@ -50,10 +50,7 @@ namespace highLowGame
 
                 Console.WriteLine($"{secretNumber2}");
                 
-                if(userNum != 1 && userNum != 0)
-                {
-                    Console.WriteLine("wrong input! press 1 for higher and 0 for lower!!!");
-                }
+//removed Dead Code here.....
 
                 if(secretNumber1 < secretNumber2 && userNum == 1)
                 {
